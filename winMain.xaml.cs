@@ -195,11 +195,11 @@ namespace wpfAng_Mat
                     DataRow R = varCls.LOCALDATA.DR_Master.NewRow();
                     R["IdDR"] = 0;
                     R["IdStation"] = row.Num_Estacion;
-                    R["LineMfa"] = row.Linea;
+                    R["LineMfa"] = row.Linea.ToUpper();
                     R["PN"] = row.Num_Parte.ToString().Trim().ToUpper();
                     R["Descrip"] = row.Descripcion.ToString().Trim();
                     R["PositionMfa"] = row.Posicion_Manufactura;
-                    R["Container"] = (row.Contenedor == null)? "NA":row.Contenedor.ToString().Trim();
+                    R["Container"] = (row.Contenedor == null)? "NA":row.Contenedor.ToString().ToUpper().Trim();
                     R["QtyUse"] = row.Cantidad_Unidades;
                     R["ContainersUse"] = row.Cantidad_Contenedores_Uso;
                     R["ContainersReserve"] = row.Cantidad_Contenedores_Reserva;
@@ -412,6 +412,34 @@ namespace wpfAng_Mat
             if (e.Key == Key.Enter)
             {
                 DoSearch();
+            }
+        }
+
+        private async void btnDelete_Click(object sender, RoutedEventArgs e)
+        {
+            var result = await this.ShowInputAsync("Eliminar Linea de Manufactura", "Ingrese la linea a eliminar");
+            if (result != null)
+            {
+                result = result.ToUpper().Trim();
+                result = result.Substring(0,(result.Length < 30)? result.Length:30);
+                DBCls dB = new DBCls();
+                int getLineCount = (int)dB.ExecuteScaler($@"SELECT COUNT(*) FROM DR_Master WHERE UPPER(LineMfa) = '{result}';", CommandType.Text);
+
+                if (getLineCount > 0)
+                {
+                    Thread.Sleep(2000);
+                    var result2 = await this.ShowMessageAsync("Confirmación", $"¿Desea continuar con la eliminacion [LineaMfa: {result}]?", MessageDialogStyle.AffirmativeAndNegative);
+
+                    if (result2 == MessageDialogResult.Affirmative)
+                    {
+                        int delCount = dB.ExecuteNonQuary($@"EXECUTE .dbo.spDeleteData @LineMfaToDelete = '{result}', @HostName = '{Environment.MachineName}';", CommandType.Text);
+                        await this.ShowMessageAsync("Información", $"La linea {result} ,Eliminada!, registros afectados: {getLineCount}", MessageDialogStyle.Affirmative);
+                    }
+                }
+                else
+                {
+                    await this.ShowMessageAsync("Información", $"La linea {result} ,NO EXISTE!", MessageDialogStyle.Affirmative);
+                }
             }
         }
     }

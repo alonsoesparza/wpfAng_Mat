@@ -45,12 +45,14 @@
                         </Button>
                     </StackPanel>
 
-                    <StackPanel Orientation="Vertical" Margin="0,10,0,80">
+                    <StackPanel Orientation="Vertical" Margin="0,10,0,60">
                         <Button x:Name="btnSearch" Content="Buscar" Click="btnSearch_Click" Margin="0,0,0,10"/>
-                        <Button x:Name="btnPrint" Content="Imprimir" Click="btnPrint_Click" />
+                        <Button x:Name="btnPrint" Content="Imprimir" Click="btnPrint_Click" Margin="0,0,0,40"/>
+
+                        <Button x:Name="btnDelete" Content="Eliminar" Click="btnDelete_Click" />
                     </StackPanel>
 
-                    <StackPanel Orientation="Horizontal" Margin="0,0,0,20">
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
                         <mah:ToggleSwitch Header="Zebra Dpi" x:Name="togZebraDpi" OffContent="200" OnContent="300" Toggled="togZebraDpi_Toggled"/>
                     </StackPanel>
 
