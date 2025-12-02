@@ -1,0 +1,26 @@
+﻿<mah:MetroWindow x:Name="WMainMenu" x:Class="wpfAng_Mat.winMainMenu"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:mah="http://metro.mahapps.com/winfx/xaml/controls"
+        xmlns:iconPacks="http://metro.mahapps.com/winfx/xaml/iconpacks"  
+        xmlns:local="clr-namespace:wpfAng_Mat"
+        mc:Ignorable="d"
+        Title="Menu" Height="190" Width="300" ResizeMode="NoResize" WindowStartupLocation="CenterScreen" Loaded="WMainMenu_Loaded" >
+    <mah:MetroWindow.RightWindowCommands>
+        <mah:WindowCommands>
+            <Button Name="btnConfig" Content="Configuracion" Click="btnConfig_Click" />
+        </mah:WindowCommands>
+    </mah:MetroWindow.RightWindowCommands>
+    <Grid>
+        <StackPanel Orientation="Horizontal">
+            <mah:Tile x:Name="tlManufactura" Title="Manufactura" Margin="5" mah:ControlsHelper.MouseOverBorderBrush="{DynamicResource MahApps.Brushes.ThemeForeground}" Background="BlueViolet" HorizontalTitleAlignment="Right" Click="tlManufactura_Click">
+                <iconPacks:PackIconModern Width="45" Height="45" Kind="Diagram" />
+            </mah:Tile>
+            <mah:Tile x:Name="tlAlmacen" Title="Almacen" Margin="5" mah:ControlsHelper.MouseOverBorderBrush="{DynamicResource MahApps.Brushes.ThemeForeground}" Background="OrangeRed" HorizontalTitleAlignment="Right" Click="tlAlmacen_Click">
+                <iconPacks:PackIconModern Width="45" Height="45" Kind="Table" />
+            </mah:Tile>
+        </StackPanel>
+    </Grid>
+</mah:MetroWindow>

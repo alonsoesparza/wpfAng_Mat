@@ -1,0 +1,138 @@
+﻿<mah:MetroWindow x:Name="wWarehouse" x:Class="wpfAng_Mat.winWarehouse"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:mah="http://metro.mahapps.com/winfx/xaml/controls"
+        xmlns:iconPacks="http://metro.mahapps.com/winfx/xaml/iconpacks" 
+        xmlns:local="clr-namespace:wpfAng_Mat"
+        mc:Ignorable="d"
+        Title="Almacen" Height="600" Width="1200" ResizeMode="NoResize" WindowStartupLocation="CenterScreen" Loaded="wWarehouse_Loaded">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="30" />
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="200"/>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <StackPanel Orientation="Horizontal" Grid.Row="0" Grid.Column="0" Grid.RowSpan="4" Margin="2,2,0,5" Panel.ZIndex="9000">
+            <GroupBox>
+                <StackPanel Orientation="Vertical">
+                    <TextBox Name="txtPN" mah:TextBoxHelper.Watermark="Numero de Parte" mah:TextBoxHelper.UseFloatingWatermark="True"  HorizontalAlignment="Left" FontSize="12" Width="150" KeyDown="txtPN_KeyDown" />
+                    <TextBox Name="txtRack" mah:TextBoxHelper.Watermark="Rack" Margin="0,5,0,0" mah:TextBoxHelper.UseFloatingWatermark="True" FontSize="12" Width="150" HorizontalAlignment="Left" />
+                    <TextBox Name="txtSection" mah:TextBoxHelper.Watermark="Seccion" Margin="0,5,0,0" mah:TextBoxHelper.UseFloatingWatermark="True" FontSize="12" Width="150" HorizontalAlignment="Left" />
+                    <TextBox Name="txtLevel" mah:TextBoxHelper.Watermark="Nivel" HorizontalAlignment="Left" mah:TextBoxHelper.UseFloatingWatermark="True" Margin="0,5,0,0" FontSize="12" Width="150" />
+                    <TextBox Name="txtPosition" mah:TextBoxHelper.Watermark="Posicion" HorizontalAlignment="Left" mah:TextBoxHelper.UseFloatingWatermark="True" Margin="0,5,0,0" FontSize="12" Width="150" />
+  
+                    <StackPanel Orientation="Vertical" Margin="0,10,0,80">
+                        <Button x:Name="btnSearch" Content="Buscar" Margin="0,0,0,10" Click="btnSearch_Click"/>
+                        <Button x:Name="btnPrint" Content="Imprimir" Click="btnPrint_Click" />
+                    </StackPanel>
+
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,20">
+                        <mah:ToggleSwitch Header="Zebra Dpi" x:Name="togZebraDpi" OffContent="200" OnContent="300" Toggled="togZebraDpi_Toggled" Visibility="Hidden"/>
+                    </StackPanel>
+
+                    <Button x:Name="btnDownloadLayout" Margin="0,0,0,0" Width="135" Style="{DynamicResource MahApps.Styles.Button.MetroSquare}" HorizontalAlignment="Left" Height="40" Visibility="Hidden">
+                        <StackPanel Orientation="Horizontal">
+                            <Rectangle Width="25" Height="25">
+                                <Rectangle.Fill >
+                                    <VisualBrush Stretch="Fill" Visual="{iconPacks:Modern Kind=LayoutBody}"/>
+                                </Rectangle.Fill>
+                            </Rectangle>
+                            <TextBlock HorizontalAlignment="Right" VerticalAlignment="Center" Margin="5,0,0,0" Text="Template"/>
+                        </StackPanel>
+                    </Button>
+
+                    <Button x:Name="btnUploadData" Margin="0,5,0,0" Width="135" Style="{DynamicResource MahApps.Styles.Button.MetroSquare}" Height="40" Visibility="Hidden">
+                        <StackPanel Orientation="Horizontal">
+                            <Rectangle Width="25" Height="25" Margin="0,0,10,0">
+                                <Rectangle.Fill>
+                                    <VisualBrush Stretch="Fill" Visual="{iconPacks:Modern Kind=Upload}"/>
+                                </Rectangle.Fill>
+                            </Rectangle>
+                            <TextBlock HorizontalAlignment="Right" VerticalAlignment="Center" Margin="5,0,0,0" Text="Cargar"/>
+                        </StackPanel>
+                    </Button>
+
+                </StackPanel>
+            </GroupBox>
+        </StackPanel>
+
+        <GroupBox Grid.Column="1" Grid.Row="0" Margin="0,3,5,5" Grid.RowSpan="4" Grid.ColumnSpan="2">
+            <DataGrid Name="dgDetail" ItemsSource="{Binding}" AlternationCount="2" AutoGenerateColumns="False" GridLinesVisibility="All" >
+                <DataGrid.ItemBindingGroup>
+                    <BindingGroup/>
+                </DataGrid.ItemBindingGroup>
+                <DataGrid.Columns>
+                    <DataGridTextColumn Binding="{Binding PN}">
+                        <DataGridTextColumn.Header>
+                            <TextBlock FontSize="12" Text="Numero de Parte" />
+                        </DataGridTextColumn.Header>
+                    </DataGridTextColumn>
+                    <DataGridTextColumn Binding="{Binding R}">
+                        <DataGridTextColumn.Header>
+                            <TextBlock FontSize="12" Text="Rack" />
+                        </DataGridTextColumn.Header>
+                    </DataGridTextColumn>
+                    <DataGridTextColumn Binding="{Binding S}">
+                        <DataGridTextColumn.Header>
+                            <TextBlock FontSize="12" Text="Seccion" />
+                        </DataGridTextColumn.Header>
+                    </DataGridTextColumn>
+                    <DataGridTextColumn Binding="{Binding L}">
+                        <DataGridTextColumn.Header>
+                            <TextBlock FontSize="12" Text="Nivel" />
+                        </DataGridTextColumn.Header>
+                    </DataGridTextColumn>
+                    <DataGridTextColumn Binding="{Binding P}">
+                        <DataGridTextColumn.Header>
+                            <TextBlock FontSize="12" Text="Posicion" />
+                        </DataGridTextColumn.Header>
+                    </DataGridTextColumn>
+
+                    <DataGridTextColumn Binding="{Binding Maxx, StringFormat=N0}">
+                        <DataGridTextColumn.Header>
+                            <TextBlock FontSize="12" Text="MAX" />
+                        </DataGridTextColumn.Header>
+                    </DataGridTextColumn>
+
+                    <DataGridTextColumn Binding="{Binding Minn, StringFormat=N0}">
+                        <DataGridTextColumn.Header>
+                            <TextBlock FontSize="12" Text="MIN" />
+                        </DataGridTextColumn.Header>
+                    </DataGridTextColumn>
+
+                    <DataGridTextColumn Binding="{Binding InpDate, StringFormat=\{0:dd/MM/yyyy HH:mm:ss\}}">
+                        <DataGridTextColumn.Header>
+                            <TextBlock FontSize="12" Text="Fecha Alta" />
+                        </DataGridTextColumn.Header>
+                    </DataGridTextColumn>
+
+                    <DataGridTextColumn Binding="{Binding LastUpdate, StringFormat=\{0:dd/MM/yyyy HH:mm:ss\}}">
+                        <DataGridTextColumn.Header>
+                            <TextBlock FontSize="12" Text="Ultima Mod." />
+                        </DataGridTextColumn.Header>
+                    </DataGridTextColumn>
+                    
+                    <DataGridTemplateColumn>
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <Button x:Name="btnPrintIndividual" Click="btnPrintIndividual_Click" CommandParameter="{Binding Path=PN}" >Imp.</Button>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+                </DataGrid.Columns>
+            </DataGrid>
+        </GroupBox>
+
+        <TextBox Name="Txt_Msg" Grid.Column="0" Grid.Row="4" HorizontalAlignment="Center" Grid.ColumnSpan="3" Margin="1" FontSize="12" IsReadOnly="True"/>
+    </Grid>
+</mah:MetroWindow>

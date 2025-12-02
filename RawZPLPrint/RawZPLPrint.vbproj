@@ -1,0 +1,9 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <RootNamespace>RawZPLPrint</RootNamespace>
+    <TargetFramework>net462</TargetFramework>
+    <UserSecretsId>ab8ec6cf-f7d0-4120-b31a-2cc2124e10ef</UserSecretsId>
+  </PropertyGroup>
+
+</Project>

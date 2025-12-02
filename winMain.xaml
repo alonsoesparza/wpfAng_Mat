@@ -1,0 +1,197 @@
+﻿<mah:MetroWindow x:Name="WMain" x:Class="wpfAng_Mat.winMain"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:mah="http://metro.mahapps.com/winfx/xaml/controls"
+        xmlns:iconPacks="http://metro.mahapps.com/winfx/xaml/iconpacks"  
+        xmlns:system="clr-namespace:System;assembly=mscorlib"
+        xmlns:local="clr-namespace:wpfAng_Mat"
+        mc:Ignorable="d"
+        Title="Manufactura" Height="600" Width="1200" WindowStartupLocation="CenterScreen" Loaded="WMain_Loaded">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="30" />
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="200"/>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+        
+        <StackPanel Orientation="Horizontal" Grid.Row="0" Grid.Column="0" Grid.RowSpan="4" Margin="2,2,0,5" Panel.ZIndex="9000">
+            <GroupBox>
+                <StackPanel Orientation="Vertical">
+                    <TextBox Name="txtLine" mah:TextBoxHelper.Watermark="Linea" mah:TextBoxHelper.UseFloatingWatermark="True"  HorizontalAlignment="Left" FontSize="12" Width="150" KeyDown="txtLine_KeyDown" />
+                    <ListBox x:Name="lstLineSuggest" BorderBrush="#fa9e9e"  Background="LightYellow" HorizontalAlignment="Left" Width="150" FontSize="9" VerticalAlignment="Top" Visibility="Collapsed" SelectionChanged="lstLineSuggest_SelectionChanged" />
+                    <TextBox Name="txtPN" mah:TextBoxHelper.Watermark="Numero de parte" Margin="0,5,0,0" mah:TextBoxHelper.UseFloatingWatermark="True" FontSize="12" Width="150" HorizontalAlignment="Left" KeyDown="txtPN_KeyDown"/>
+                    <TextBox Name="txtStationMfa" mah:TextBoxHelper.Watermark="Estacion" HorizontalAlignment="Left" mah:TextBoxHelper.UseFloatingWatermark="True" Margin="0,5,0,0" FontSize="12" Width="150" KeyDown="txtStationMfa_KeyDown"/>
+                    <StackPanel Orientation="Horizontal" Margin="0,5,0,0">
+                        <TextBox Name="txtDescrip" TextWrapping="Wrap" AcceptsReturn="True" VerticalScrollBarVisibility="Visible" 
+                            mah:TextBoxHelper.Watermark="Selecciona descripcion" FontSize="10" Width="150" IsEnabled="False" 
+                            mah:TextBoxHelper.WatermarkWrapping="WrapWithOverflow" mah:TextBoxHelper.UseFloatingWatermark="True"/>
+                        <Button x:Name="btnSelectCommoditys" Margin="5,0,0,0" Width="28" Style="{DynamicResource MahApps.Styles.Button.MetroSquare}" Click="btnSelectCommoditys_Click" Height="25" IsEnabled="False">
+                            <StackPanel Orientation="Horizontal">
+                                <Rectangle Width="15" Height="15" Margin="-15">
+                                    <Rectangle.Fill>
+                                        <VisualBrush Stretch="Fill" Visual="{iconPacks:Modern Kind=EditAdd}"/>
+                                    </Rectangle.Fill>
+                                </Rectangle>
+                            </StackPanel>
+                        </Button>
+                    </StackPanel>
+
+                    <StackPanel Orientation="Vertical" Margin="0,10,0,80">
+                        <Button x:Name="btnSearch" Content="Buscar" Click="btnSearch_Click" Margin="0,0,0,10"/>
+                        <Button x:Name="btnPrint" Content="Imprimir" Click="btnPrint_Click" />
+                    </StackPanel>
+
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,20">
+                        <mah:ToggleSwitch Header="Zebra Dpi" x:Name="togZebraDpi" OffContent="200" OnContent="300" Toggled="togZebraDpi_Toggled"/>
+                    </StackPanel>
+
+                    <Button x:Name="btnDownloadLayout" Margin="0,0,0,0" Width="135" Style="{DynamicResource MahApps.Styles.Button.MetroSquare}" HorizontalAlignment="Left" Height="40" Click="btnDownloadLayout_Click">
+                        <StackPanel Orientation="Horizontal">
+                            <Rectangle Width="25" Height="25">
+                                <Rectangle.Fill >
+                                    <VisualBrush Stretch="Fill" Visual="{iconPacks:Modern Kind=LayoutBody}"/>
+                                </Rectangle.Fill>
+                            </Rectangle>
+                            <TextBlock HorizontalAlignment="Right" VerticalAlignment="Center" Margin="5,0,0,0" Text="Template"/>
+                        </StackPanel>
+                    </Button>
+
+                    <Button x:Name="btnUploadData" Margin="0,5,0,0" Width="135" Style="{DynamicResource MahApps.Styles.Button.MetroSquare}" Height="40" Click="btnUploadData_Click">
+                        <StackPanel Orientation="Horizontal">
+                            <Rectangle Width="25" Height="25" Margin="0,0,10,0">
+                                <Rectangle.Fill>
+                                    <VisualBrush Stretch="Fill" Visual="{iconPacks:Modern Kind=Upload}"/>
+                                </Rectangle.Fill>
+                            </Rectangle>
+                            <TextBlock HorizontalAlignment="Right" VerticalAlignment="Center" Margin="5,0,0,0" Text="Cargar"/>
+                        </StackPanel>
+                    </Button>
+
+                </StackPanel>
+            </GroupBox>
+        </StackPanel>
+
+        <GroupBox Grid.Column="1" Grid.Row="0" Margin="0,3,5,5" Grid.RowSpan="4" Grid.ColumnSpan="2">
+            <DataGrid Name="dgDetail" ItemsSource="{Binding}" AlternationCount="2" AutoGenerateColumns="False" GridLinesVisibility="All" >
+                <DataGrid.ItemBindingGroup>
+                    <BindingGroup/>
+                </DataGrid.ItemBindingGroup>
+                <!--<DataGrid.ColumnHeaderStyle>
+                        <Style TargetType="{x:Type DataGridColumnHeader}">
+                            <Setter Property="FontWeight" Value="Bold"/>
+                            <Setter Property="HorizontalAlignment" Value="Center"/>
+                            <Setter Property="HorizontalContentAlignment" Value="Center"/>
+                        </Style>
+                    </DataGrid.ColumnHeaderStyle>-->
+                <!--<DataGrid.RowStyle>
+                        <Style TargetType="{x:Type DataGridRow}">
+                            <Style.Triggers>
+                                <Trigger Property="ItemsControl.AlternationIndex" Value="0">
+                                    <Setter Property="Background" Value="#f63c3c"></Setter>
+                                </Trigger>
+                                <Trigger Property="ItemsControl.AlternationIndex" Value="1">
+                                    <Setter Property="Background" Value="#fa9e9e"></Setter>
+                                </Trigger>
+                            </Style.Triggers>
+                        </Style>
+                    </DataGrid.RowStyle>-->
+
+                <DataGrid.Columns>
+                    <DataGridTextColumn Binding="{Binding IdDR}" Visibility="Hidden">
+                        <DataGridTextColumn.Header>
+                            <TextBlock FontSize="8" Text="IdDR" />
+                        </DataGridTextColumn.Header>
+                    </DataGridTextColumn>
+                    <DataGridTextColumn Binding="{Binding LineMfa}">
+                        <DataGridTextColumn.Header>
+                            <TextBlock FontSize="12" Text="Linea" />
+                        </DataGridTextColumn.Header>
+                    </DataGridTextColumn>
+                    <DataGridTextColumn Binding="{Binding PN}">
+                        <DataGridTextColumn.Header>
+                            <TextBlock FontSize="12" Text="Numero de parte" />
+                        </DataGridTextColumn.Header>
+                    </DataGridTextColumn>
+                    <DataGridTextColumn Binding="{Binding Descrip}">
+                        <DataGridTextColumn.Header>
+                            <TextBlock FontSize="12" Text="Descripcion" />
+                        </DataGridTextColumn.Header>
+                    </DataGridTextColumn>
+                    <DataGridTextColumn Binding="{Binding IdStation}">
+                        <DataGridTextColumn.Header>
+                            <TextBlock FontSize="12" Text="Estacion" />
+                        </DataGridTextColumn.Header>
+                    </DataGridTextColumn>
+                    <DataGridTextColumn Binding="{Binding PositionMfa}">
+                        <DataGridTextColumn.Header>
+                            <TextBlock FontSize="12" Text="PosicionMfa" />
+                        </DataGridTextColumn.Header>
+                    </DataGridTextColumn>
+                    <DataGridTextColumn Binding="{Binding QtyUse}">
+                        <DataGridTextColumn.Header>
+                            <TextBlock FontSize="12" Text="Cantidad" />
+                        </DataGridTextColumn.Header>
+                    </DataGridTextColumn>
+                    <DataGridTextColumn Binding="{Binding Container}">
+                        <DataGridTextColumn.Header>
+                            <TextBlock FontSize="12" Text="Contenedor" />
+                        </DataGridTextColumn.Header>
+                    </DataGridTextColumn>
+                    <DataGridTextColumn Binding="{Binding TotalCards}" Visibility="Hidden">
+                        <DataGridTextColumn.Header>
+                            <TextBlock FontSize="12" Text="TotalCards" />
+                        </DataGridTextColumn.Header>
+                    </DataGridTextColumn>
+                    <DataGridTextColumn Binding="{Binding RestQty, StringFormat=N2}">
+                        <DataGridTextColumn.Header>
+                            <TextBlock FontSize="12" Text="Descripcion" />
+                        </DataGridTextColumn.Header>
+                    </DataGridTextColumn>
+                    <DataGridTextColumn Binding="{Binding R}">
+                        <DataGridTextColumn.Header>
+                            <TextBlock FontSize="12" Text="Rack" />
+                        </DataGridTextColumn.Header>
+                    </DataGridTextColumn>
+                    <DataGridTextColumn Binding="{Binding S}">
+                        <DataGridTextColumn.Header>
+                            <TextBlock FontSize="12" Text="Seccion" />
+                        </DataGridTextColumn.Header>
+                    </DataGridTextColumn>
+                    <DataGridTextColumn Binding="{Binding L}">
+                        <DataGridTextColumn.Header>
+                            <TextBlock FontSize="12" Text="Nivel" />
+                        </DataGridTextColumn.Header>
+                    </DataGridTextColumn>
+                    <DataGridTextColumn Binding="{Binding P}">
+                        <DataGridTextColumn.Header>
+                            <TextBlock FontSize="12" Text="Posicion" />
+                        </DataGridTextColumn.Header>
+                    </DataGridTextColumn>
+                    <DataGridTextColumn Binding="{Binding LastUpdate, StringFormat=\{0:dd/MM/yyyy HH:mm:ss\}}">
+                        <DataGridTextColumn.Header>
+                            <TextBlock FontSize="12" Text="Ultima Mod." />
+                        </DataGridTextColumn.Header>
+                    </DataGridTextColumn>
+                    <DataGridTemplateColumn>
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <Button x:Name="btnPrintIndividual" CommandParameter="{Binding Path=IdDR}" Click="btnPrintIndividual_Click">Imp.</Button>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+                </DataGrid.Columns>
+            </DataGrid>
+        </GroupBox>
+
+        <TextBox Name="Txt_Msg" Grid.Column="0" Grid.Row="4" HorizontalAlignment="Center" Grid.ColumnSpan="3" Margin="1" FontSize="12" IsReadOnly="True"/>
+    </Grid>
+</mah:MetroWindow>

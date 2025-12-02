@@ -1,0 +1,56 @@
+﻿<mah:MetroWindow x:Class="wpfAng_Mat.winConfig"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mah="clr-namespace:MahApps.Metro.Controls;assembly=MahApps.Metro"   
+        xmlns:iconPacks="http://metro.mahapps.com/winfx/xaml/iconpacks"                 
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:wpfAng_Mat"
+        mc:Ignorable="d"
+        Title="Configuracion" Height="350" Width="500" x:Name="wConfig" BorderThickness="1,0.5,1,1" 
+                      BorderBrush="#1F69D1" WindowStartupLocation="CenterScreen" ShowMinButton="False" 
+                 ShowMaxRestoreButton="False" Loaded="wConfig_Loaded">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="10" />
+            <RowDefinition Height="60" />
+            <RowDefinition Height="60" />
+            <RowDefinition Height="60" />
+            <RowDefinition Height="60" />
+            <RowDefinition Height="70" />
+            <RowDefinition Height="60" />
+            <RowDefinition Height="60" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="40"/>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="60"/>
+            <ColumnDefinition Width="20"/>
+        </Grid.ColumnDefinitions>
+
+        <TextBox Name="txtPlantCode" mah:TextBoxHelper.Watermark="Codigo de la planta" Grid.ColumnSpan="2" MaxLength="6" Margin="5" Grid.Column="1" Grid.Row="1" FontSize="16" CharacterCasing="Upper" />
+        <TextBox Name="txtHostNameIpServer" mah:TextBoxHelper.Watermark="HostName/Ip Servidor base de datos" Grid.ColumnSpan="2" Margin="5" Grid.Column="1" Grid.Row="2" FontSize="16" CharacterCasing="Upper" />
+        <TextBox Name="txtSQLInstance" mah:TextBoxHelper.Watermark="Instancia base de datos" Grid.ColumnSpan="2" Margin="5" Grid.Column="1" Grid.Row="3" FontSize="16" CharacterCasing="Upper"/>
+        <StackPanel Orientation="Vertical" Grid.ColumnSpan="2" Margin="5" Grid.Column="1" Grid.Row="4">
+            <StackPanel Margin="0,10,0,0" Orientation="Horizontal">
+                <TextBox Name="txtZebraLocal" Background="Gainsboro" mah:TextBoxHelper.Watermark="Zebra Local (Selecciona impresora--->)" FontSize="16" />
+                <Button x:Name="btnPrinters" Margin="10,0,0,0" Grid.Column="2" HorizontalAlignment="Center" Grid.Row="6" VerticalAlignment="Top" Height="45" Width="45" Click="btnPrinters_Click">
+                    <Rectangle Width="20" Height="20">
+                        <Rectangle.Fill>
+                            <VisualBrush Stretch="Fill" Visual="{iconPacks:Modern Kind=Printer}"/>
+                        </Rectangle.Fill>
+                    </Rectangle>
+                </Button>
+            </StackPanel>
+        </StackPanel>
+
+        <Button x:Name="btnConfigMenu" Grid.Column="2" Margin="8" HorizontalAlignment="Center" Grid.Row="5" VerticalAlignment="Top" Style="{DynamicResource MahApps.Styles.Button}" Height="45" Width="45" Click="btnConfigMenu_Click">
+            <Rectangle Width="20" Height="20">
+                <Rectangle.Fill>
+                    <VisualBrush Stretch="Fill" Visual="{iconPacks:Modern Kind=Disk}"/>
+                </Rectangle.Fill>
+            </Rectangle>
+        </Button>
+    </Grid>
+</mah:MetroWindow>

@@ -1,0 +1,20 @@
+﻿<mah:MetroWindow x:Class="wpfAng_Mat.winPrinters"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:mah="clr-namespace:MahApps.Metro.Controls;assembly=MahApps.Metro"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:wpfAng_Mat"
+        mc:Ignorable="d"
+        Title="Impresoras" Height="300" Width="300" WindowStartupLocation="CenterScreen" Loaded="WPrinters_Loaded">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+        <ListBox x:Name="lbPrinters" BorderThickness="0" Grid.Column="0" Grid.Row="0" Height="auto" Width="auto" HorizontalAlignment="Left" Margin="0,0,0,0" VerticalAlignment="Top" MouseDoubleClick="lbPrinters_MouseDoubleClick"/>
+
+    </Grid>
+</mah:MetroWindow>
